@@ -6,15 +6,16 @@
     <title>{% block title %}Inicio{% endblock %} - Papelería El Lápiz</title>
     <style>
         :root {
-            --azul-papeleria: #1d4ed8;
+            --azul-papeleria: #2563eb;
             --azul-oscuro: #1e3a8a;
             --amarillo-lapiz: #facc15;
-            --amarillo-hover: #eab308;
-            --coral-borrador: #f43f5e;
-            --verde-menta: #10b981;
-            --fondo-crema: #f8fafc;
-            --texto-oscuro: #1e293b;
-            --texto-suave: #475569;
+            --verde-crear: #16a34a;
+            --naranja-editar: #d97706;
+            --rojo-eliminar: #dc2626;
+            --fondo-pagina: #f1f5f9;
+            --borde-suave: #e2e8f0;
+            --texto-principal: #0f172a;
+            --texto-secundario: #475569;
         }
 
         * {
@@ -25,32 +26,31 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--fondo-crema);
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 24px 24px;
-            color: var(--texto-oscuro);
+            background-color: var(--fondo-pagina);
+            color: var(--texto-principal);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
 
+        /* Barra de navegación estilo papelería */
         header {
-            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-papeleria) 100%);
+            background: linear-gradient(90deg, var(--azul-oscuro) 0%, var(--azul-papeleria) 100%);
             color: #ffffff;
-            padding: 16px 32px;
+            padding: 15px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
             border-bottom: 4px solid var(--amarillo-lapiz);
-            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.15);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
         header h1 a {
             color: #ffffff;
             text-decoration: none;
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -59,30 +59,29 @@
 
         header h1 a::before {
             content: "✏️";
-            font-size: 1.3rem;
         }
 
         .nav-group {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 20px;
             flex-wrap: wrap;
         }
 
         nav {
             display: flex;
-            gap: 8px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
         nav a {
-            color: #e0e7ff;
+            color: #f8fafc;
             text-decoration: none;
             font-size: 0.95rem;
             font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
         }
 
         nav a:hover {
@@ -97,162 +96,183 @@
             font-size: 0.9rem;
         }
 
-        .user-badge {
-            background-color: rgba(255, 255, 255, 0.15);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-       
+        /* Contenedor principal */
         main {
             width: 100%;
-            max-width: 1100px;
-            margin: 30px auto;
+            max-width: 1120px;
+            margin: 28px auto;
             padding: 0 20px;
             flex: 1;
         }
 
-       
+        /* Tarjetas blancas con sombra suave (como en tus capturas) */
         main > section,
-        main > div:not(.alert),
-        main > form,
+        main > div:not(.alert):not(.stats-grid),
         .card {
             background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-left: 5px solid var(--azul-papeleria);
-            border-radius: 12px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 10px;
             padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Cuadrícula de estadísticas del Dashboard */
+        .stats-grid,
+        main > div:first-of-type:has(> div:nth-child(3)) {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            box-shadow: none !important;
             margin-bottom: 22px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card,
+        .stats-grid > div,
+        main > div:first-of-type:has(> div:nth-child(3)) > div {
+            background-color: #ffffff;
+            border: 1px solid var(--borde-suave);
+            border-radius: 10px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-card:nth-child(1) h3, .stat-card:nth-child(1) strong { color: var(--azul-papeleria); }
+        .stat-card:nth-child(2) h3, .stat-card:nth-child(2) strong { color: var(--verde-crear); }
+        .stat-card:nth-child(3) h3, .stat-card:nth-child(3) strong { color: var(--naranja-editar); }
+        .stat-card:nth-child(4) h3, .stat-card:nth-child(4) strong { color: var(--rojo-eliminar); }
+
+        /* Caja centrada automática para Login */
+        main:has(input[type="password"]) > form,
+        main:has(input[type="password"]) > div {
+            max-width: 420px;
+            margin: 40px auto;
+            border-top: 5px solid var(--azul-papeleria);
         }
 
         main h1, main h2 {
-            color: var(--azul-oscuro);
-            margin-bottom: 12px;
+            font-size: 1.45rem;
+            color: var(--texto-principal);
+            margin-bottom: 14px;
             font-weight: 700;
         }
 
-        main h3 {
-            color: var(--azul-papeleria);
-            margin: 14px 0 8px 0;
-        }
-
         main p {
-            color: var(--texto-suave);
-            line-height: 1.6;
-            margin-bottom: 12px;
+            color: var(--texto-secundario);
+            line-height: 1.5;
+            margin-bottom: 10px;
         }
 
-        main ul {
-            margin-left: 20px;
-            margin-bottom: 14px;
-            color: var(--texto-suave);
-        }
-
-        main li {
-            margin-bottom: 6px;
-        }
-
-  
+        /* BOTONES POR COLORES (Igual que en tu captura) */
         button,
         input[type="submit"],
         .btn,
         main p > a,
-        main section > a {
+        main section > a,
+        main div > a {
             display: inline-block;
-            padding: 9px 18px;
-            border-radius: 8px;
+            padding: 8px 16px;
+            border-radius: 6px;
             text-decoration: none;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             border: none;
             background-color: var(--azul-papeleria);
             color: #ffffff !important;
-            margin-right: 8px;
-            margin-top: 4px;
-            box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
-            transition: transform 0.15s ease, background-color 0.2s ease;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            transition: opacity 0.2s, transform 0.1s;
         }
 
         button:hover,
         input[type="submit"]:hover,
         .btn:hover,
-        main p > a:hover,
-        main section > a:hover {
-            background-color: var(--azul-oscuro);
+        main a:hover {
+            opacity: 0.9;
             transform: translateY(-1px);
         }
 
-   
-        .btn-amarillo {
-            background-color: var(--amarillo-lapiz) !important;
-            color: #0f172a !important;
-            box-shadow: 0 2px 5px rgba(250, 204, 21, 0.35);
-        }
-
-        .btn-amarillo:hover {
-            background-color: var(--amarillo-hover) !important;
-        }
-
-
-        .btn-coral,
-        form[action*="eliminar"] button,
-        form[action*="logout"] button {
-            background-color: var(--coral-borrador) !important;
+        /* Verde para Crear / Nuevo (+ Nueva Categoría, + Nuevo Producto) */
+        a[href*="crear"],
+        a[href*="nuevo"],
+        a[href*="nueva"],
+        a[href*="agregar"],
+        .btn-verde {
+            background-color: var(--verde-crear) !important;
             color: #ffffff !important;
         }
 
-        .btn-coral:hover,
-        form[action*="eliminar"] button:hover,
-        form[action*="logout"] button:hover {
-            background-color: #e11d48 !important;
+        /* Naranja para Editar */
+        a[href*="editar"],
+        .btn-naranja {
+            background-color: var(--naranja-editar) !important;
+            color: #ffffff !important;
         }
 
+        /* Rojo para Eliminar y Cerrar sesión */
+        a[href*="eliminar"],
+        form[action*="eliminar"] button,
+        form[action*="logout"] button,
+        .btn-rojo {
+            background-color: var(--rojo-eliminar) !important;
+            color: #ffffff !important;
+        }
+
+        /* Amarillo lápiz para Iniciar sesión */
+        header a[href*="login"] {
+            background-color: var(--amarillo-lapiz) !important;
+            color: #0f172a !important;
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Tablas */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 16px;
+            margin-top: 14px;
             background: #ffffff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
         th {
-            background-color: var(--azul-papeleria);
-            color: #ffffff;
-            padding: 13px 15px;
-            text-align: left;
-            font-weight: 600;
+            background-color: #f8fafc;
+            color: var(--texto-principal);
+            font-weight: 700;
             font-size: 0.9rem;
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--borde-suave);
         }
 
         td {
-            padding: 12px 15px;
-            border-bottom: 1px solid #e2e8f0;
-            color: var(--texto-oscuro);
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--borde-suave);
+            color: var(--texto-secundario);
+            font-size: 0.95rem;
         }
 
         tr:hover td {
-            background-color: #eff6ff;
+            background-color: #f8fafc;
         }
 
-        td a {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 0.82rem;
+        /* Inputs y Formularios */
+        form p {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
             font-weight: 600;
-            text-decoration: none;
-            background-color: var(--verde-menta);
-            color: #ffffff;
-            margin-right: 4px;
-        }
-
-        td a[href*="eliminar"] {
-            background-color: var(--coral-borrador);
+            color: var(--texto-principal);
+            margin-bottom: 4px;
+            font-size: 0.9rem;
         }
 
         input[type="text"],
@@ -263,49 +283,36 @@
         select,
         textarea {
             width: 100%;
-            padding: 10px 12px;
-            margin-top: 5px;
-            margin-bottom: 14px;
+            padding: 9px 12px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 6px;
             font-size: 0.95rem;
-            background-color: #f8fafc;
+            background-color: #ffffff;
         }
 
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--azul-papeleria);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
-        label {
-            font-weight: 600;
-            color: var(--texto-oscuro);
-            font-size: 0.92rem;
-        }
-
-
+        /* Alertas */
         .alert {
             background-color: #fef9c3;
-            border-left: 5px solid var(--amarillo-hover);
+            border-left: 4px solid var(--amarillo-lapiz);
             color: #854d0e;
-            padding: 14px 18px;
-            border-radius: 8px;
+            padding: 12px 16px;
+            border-radius: 6px;
             margin-bottom: 20px;
             font-weight: 600;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         /* Pie de página */
         footer {
-            background-color: #ffffff;
-            border-top: 2px solid #e2e8f0;
             text-align: center;
-            padding: 18px;
+            padding: 20px;
             color: #64748b;
-            font-size: 0.88rem;
-            font-weight: 500;
+            font-size: 0.85rem;
         }
     </style>
 </head>
@@ -323,13 +330,13 @@
             </nav>
             <div class="user-actions">
                 {% if user.is_authenticated %}
-                    <span class="user-badge">👤 {{ user.username }}</span>
+                    <span>👤 {{ user.username }}</span>
                     <form action="{% url 'logout' %}" method="post" style="margin:0;">
                         {% csrf_token %}
-                        <button type="submit" class="btn-coral">Cerrar sesión</button>
+                        <button type="submit" class="btn-rojo">Cerrar sesión</button>
                     </form>
                 {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-amarillo">Iniciar sesión</a>
+                    <a href="{% url 'login' %}">Iniciar sesión</a>
                 {% endif %}
             </div>
         </div>
@@ -345,3 +352,8 @@
         {% block content %}{% endblock %}
     </main>
 
+    <footer>
+        <p>Papelería El Lápiz - Software que Crece con tu Negocio © 2026</p>
+    </footer>
+</body>
+</html>
