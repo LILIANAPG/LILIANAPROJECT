@@ -4,35 +4,344 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Inicio{% endblock %} - Papelería El Lápiz</title>
+    <style>
+        :root {
+            --azul-papeleria: #1d4ed8;
+            --azul-oscuro: #1e3a8a;
+            --amarillo-lapiz: #facc15;
+            --amarillo-hover: #eab308;
+            --coral-borrador: #f43f5e;
+            --verde-menta: #10b981;
+            --fondo-crema: #f8fafc;
+            --texto-oscuro: #1e293b;
+            --texto-suave: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--fondo-crema);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--texto-oscuro);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-papeleria) 100%);
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 4px solid var(--amarillo-lapiz);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.15);
+        }
+
+        header h1 a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.45rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        header h1 a::before {
+            content: "✏️";
+            font-size: 1.3rem;
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e0e7ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--amarillo-lapiz);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .user-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+       
+        main {
+            width: 100%;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+       
+        main > section,
+        main > div:not(.alert),
+        main > form,
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--azul-papeleria);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        main h1, main h2 {
+            color: var(--azul-oscuro);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        main h3 {
+            color: var(--azul-papeleria);
+            margin: 14px 0 8px 0;
+        }
+
+        main p {
+            color: var(--texto-suave);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        main ul {
+            margin-left: 20px;
+            margin-bottom: 14px;
+            color: var(--texto-suave);
+        }
+
+        main li {
+            margin-bottom: 6px;
+        }
+
+  
+        button,
+        input[type="submit"],
+        .btn,
+        main p > a,
+        main section > a {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background-color: var(--azul-papeleria);
+            color: #ffffff !important;
+            margin-right: 8px;
+            margin-top: 4px;
+            box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        button:hover,
+        input[type="submit"]:hover,
+        .btn:hover,
+        main p > a:hover,
+        main section > a:hover {
+            background-color: var(--azul-oscuro);
+            transform: translateY(-1px);
+        }
+
+   
+        .btn-amarillo {
+            background-color: var(--amarillo-lapiz) !important;
+            color: #0f172a !important;
+            box-shadow: 0 2px 5px rgba(250, 204, 21, 0.35);
+        }
+
+        .btn-amarillo:hover {
+            background-color: var(--amarillo-hover) !important;
+        }
+
+
+        .btn-coral,
+        form[action*="eliminar"] button,
+        form[action*="logout"] button {
+            background-color: var(--coral-borrador) !important;
+            color: #ffffff !important;
+        }
+
+        .btn-coral:hover,
+        form[action*="eliminar"] button:hover,
+        form[action*="logout"] button:hover {
+            background-color: #e11d48 !important;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        th {
+            background-color: var(--azul-papeleria);
+            color: #ffffff;
+            padding: 13px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--texto-oscuro);
+        }
+
+        tr:hover td {
+            background-color: #eff6ff;
+        }
+
+        td a {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: var(--verde-menta);
+            color: #ffffff;
+            margin-right: 4px;
+        }
+
+        td a[href*="eliminar"] {
+            background-color: var(--coral-borrador);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 5px;
+            margin-bottom: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--azul-papeleria);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            font-size: 0.92rem;
+        }
+
+
+        .alert {
+            background-color: #fef9c3;
+            border-left: 5px solid var(--amarillo-hover);
+            color: #854d0e;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #ffffff;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+            padding: 18px;
+            color: #64748b;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body>
     <header>
         <h1><a href="{% url 'inicio' %}">Papelería El Lápiz</a></h1>
-        <nav>
-            <a href="{% url 'inicio' %}">Inicio</a> |
-            <a href="{% url 'lista_productos' %}">Productos</a> |
-            <a href="{% url 'lista_categorias' %}">Categorías</a> |
-            <a href="{% url 'lista_clientes' %}">Clientes</a> |
-            <a href="{% url 'lista_compras' %}">Compras</a> |
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-        </nav>
-        {% if user.is_authenticated %}
-            <p>Usuario: {{ user.username }}
-            <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}<button type="submit">Cerrar sesión</button>
-            </form></p>
-        {% else %}
-            <p><a href="{% url 'login' %}">Iniciar sesión</a></p>
-        {% endif %}
+        <div class="nav-group">
+            <nav>
+                <a href="{% url 'inicio' %}">Inicio</a>
+                <a href="{% url 'lista_productos' %}">Productos</a>
+                <a href="{% url 'lista_categorias' %}">Categorías</a>
+                <a href="{% url 'lista_clientes' %}">Clientes</a>
+                <a href="{% url 'lista_compras' %}">Compras</a>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+            </nav>
+            <div class="user-actions">
+                {% if user.is_authenticated %}
+                    <span class="user-badge">👤 {{ user.username }}</span>
+                    <form action="{% url 'logout' %}" method="post" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-coral">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-amarillo">Iniciar sesión</a>
+                {% endif %}
+            </div>
+        </div>
     </header>
-    <hr>
+
     <main>
         {% if messages %}
-            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
         {% endif %}
+
         {% block content %}{% endblock %}
     </main>
-    <hr>
-    <footer><p>Papelería El Lápiz - Sistema de administración</p></footer>
-</body>
-</html>
+
