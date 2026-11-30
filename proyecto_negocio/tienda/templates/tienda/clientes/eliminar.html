@@ -6,15 +6,15 @@
 {% endblock %}
 
 {% block content %}
-<div class="card card-accent medium">
+<div>
     <h1>¿Eliminar cliente?</h1>
     <p>Vas a eliminar a <strong>{{ cliente.nombre }}</strong> ({{ cliente.email }}).</p>
-    <div class="alert alert-warning" role="alert">Sus compras anteriores se conservarán y aparecerán como "Mostrador". Esta acción no se puede deshacer.</div>
+    <div>Sus compras anteriores se conservarán y aparecerán como "Mostrador". Esta acción no se puede deshacer.</div>
     <form method="post">
         {% csrf_token %}
-        <div class="form-actions">
-            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-            <a href="{% url 'lista_clientes' %}" class="btn btn-secondary">Cancelar</a>
+        <div>
+            <button type="submit">Sí, eliminar</button>
+            <a href="{% url 'lista_clientes' %}">Cancelar</a>
         </div>
     </form>
 </div>

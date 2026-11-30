@@ -3,14 +3,14 @@
 {% block crumbs %}<li aria-current="page">Clientes</li>{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<div>
     <h1>Clientes</h1>
-    <a href="{% url 'crear_cliente' %}" class="btn btn-primary">+ Nuevo cliente</a>
+    <a href="{% url 'crear_cliente' %}">+ Nuevo cliente</a>
 </div>
 
-<div class="card">
+<div>
     {% if clientes %}
-    <div class="table-wrap">
+    <div>
         <table>
             <caption>{{ clientes|length }} cliente{{ clientes|length|pluralize }} registrado{{ clientes|length|pluralize }}</caption>
             <thead>
@@ -24,9 +24,9 @@
                     <td>{{ cliente.telefono }}</td>
                     <td>{{ cliente.direccion|truncatechars:50 }}</td>
                     <td>
-                        <div class="row-actions">
-                            <a href="{% url 'editar_cliente' cliente.pk %}" class="btn btn-secondary btn-sm" aria-label="Editar cliente {{ cliente.nombre }}">Editar</a>
-                            <a href="{% url 'eliminar_cliente' cliente.pk %}" class="btn btn-danger btn-sm" aria-label="Eliminar cliente {{ cliente.nombre }}">Eliminar</a>
+                        <div>
+                            <a href="{% url 'editar_cliente' cliente.pk %}" aria-label="Editar cliente {{ cliente.nombre }}">Editar</a>
+                            <a href="{% url 'eliminar_cliente' cliente.pk %}" aria-label="Eliminar cliente {{ cliente.nombre }}">Eliminar</a>
                         </div>
                     </td>
                 </tr>
@@ -35,11 +35,11 @@
         </table>
     </div>
     {% else %}
-    <div class="empty-state">
-        <span class="empty-icon" aria-hidden="true">👥</span>
+    <div>
+        <span aria-hidden="true">👥</span>
         <h3>Aún no hay clientes</h3>
         <p>Registra a tus clientes frecuentes para asociarlos a sus compras.</p>
-        <div class="actions"><a href="{% url 'crear_cliente' %}" class="btn btn-primary">+ Nuevo cliente</a></div>
+        <div><a href="{% url 'crear_cliente' %}">+ Nuevo cliente</a></div>
     </div>
     {% endif %}
 </div>

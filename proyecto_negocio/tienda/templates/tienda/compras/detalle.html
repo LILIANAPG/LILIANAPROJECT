@@ -6,16 +6,16 @@
 {% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1>Pedido {{ compra.numero }} <span class="badge badge-{{ compra.estado }}">{{ compra.get_estado_display }}</span></h1>
-    <div class="actions">
-        <a href="{% url 'editar_compra' compra.pk %}" class="btn btn-secondary">Editar</a>
-        <a href="{% url 'eliminar_compra' compra.pk %}" class="btn btn-danger">Eliminar</a>
+<div>
+    <h1>Pedido {{ compra.numero }} <span>{{ compra.get_estado_display }}</span></h1>
+    <div>
+        <a href="{% url 'editar_compra' compra.pk %}">Editar</a>
+        <a href="{% url 'eliminar_compra' compra.pk %}">Eliminar</a>
     </div>
 </div>
 
-<div class="card card-accent">
-    <dl class="detail-list">
+<div>
+    <dl>
         <dt>Fecha</dt><dd>{{ compra.fecha|date:"d/m/Y H:i" }}</dd>
         <dt>Cliente</dt><dd>{{ compra.nombre_cliente }}</dd>
         <dt>Estado</dt><dd>{{ compra.get_estado_display }}</dd>
@@ -23,30 +23,30 @@
     </dl>
 </div>
 
-<div class="card">
+<div>
     <h2>Artículos</h2>
-    <div class="table-wrap">
+    <div>
         <table>
-            <thead><tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Precio unitario</th><th class="num">Subtotal</th></tr></thead>
+            <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead>
             <tbody>
                 {% for d in detalles %}
                 <tr>
                     <td>{{ d.producto.nombre }}</td>
-                    <td class="num">{{ d.cantidad }}</td>
-                    <td class="num">${{ d.precio_unitario }}</td>
-                    <td class="num">${{ d.subtotal }}</td>
+                    <td>{{ d.cantidad }}</td>
+                    <td>${{ d.precio_unitario }}</td>
+                    <td>${{ d.subtotal }}</td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="4" class="muted">Este pedido no tiene artículos.</td></tr>
+                <tr><td colspan="4">Este pedido no tiene artículos.</td></tr>
                 {% endfor %}
             </tbody>
-            <tfoot><tr class="total-row"><td colspan="3" class="num">Total</td><td class="num">${{ compra.total }}</td></tr></tfoot>
+            <tfoot><tr><td colspan="3">Total</td><td>${{ compra.total }}</td></tr></tfoot>
         </table>
     </div>
     {% if compra.estado == 'cancelado' %}
-        <div class="alert alert-info" style="margin-top:1rem;">Pedido cancelado: sus artículos ya se devolvieron al inventario.</div>
+        <div>Pedido cancelado: sus artículos ya se devolvieron al inventario.</div>
     {% endif %}
 </div>
 
-<a href="{% url 'lista_compras' %}" class="btn btn-secondary">← Volver a compras</a>
+<a href="{% url 'lista_compras' %}">← Volver a compras</a>
 {% endblock %}

@@ -5,19 +5,7 @@ from django.db.models import Q
 from .models import Categoria, Producto, Cliente, Compra, DetalleCompra
 
 
-class EstiloMixin:
-    """Marca con aria-invalid / .is-invalid los campos que tienen error (accesibilidad)."""
-
-    def full_clean(self):
-        super().full_clean()
-        for nombre in self.errors:
-            if nombre in self.fields:
-                w = self.fields[nombre].widget
-                w.attrs['aria-invalid'] = 'true'
-                w.attrs['class'] = (w.attrs.get('class', '') + ' is-invalid').strip()
-
-
-class CategoriaForm(EstiloMixin, forms.ModelForm):
+class CategoriaForm(forms.ModelForm):
     class Meta:
         model = Categoria
         fields = ['nombre', 'descripcion']
@@ -27,12 +15,12 @@ class CategoriaForm(EstiloMixin, forms.ModelForm):
             'descripcion': 'Opcional. Una frase que ayude a identificar la categoría.',
         }
         widgets = {
-            'nombre': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nombre de la categoría'}),
-            'descripcion': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Descripción (opcional)'}),
+            'nombre': forms.TextInput(attrs={'placeholder': 'Nombre de la categoría'}),
+            'descripcion': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Descripción (opcional)'}),
         }
 
 
-class ProductoForm(EstiloMixin, forms.ModelForm):
+class ProductoForm(forms.ModelForm):
     class Meta:
         model = Producto
         fields = ['nombre', 'descripcion', 'precio', 'stock', 'categoria', 'activo']
@@ -53,16 +41,16 @@ class ProductoForm(EstiloMixin, forms.ModelForm):
             'activo': 'Desmarca para ocultarlo del catálogo y de nuevas compras.',
         }
         widgets = {
-            'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'descripcion': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
-            'precio': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'min': '0'}),
-            'stock': forms.NumberInput(attrs={'class': 'form-control', 'min': '0'}),
-            'categoria': forms.Select(attrs={'class': 'form-control'}),
+            'nombre': forms.TextInput(attrs={}),
+            'descripcion': forms.Textarea(attrs={'rows': 3}),
+            'precio': forms.NumberInput(attrs={'step': '0.01', 'min': '0'}),
+            'stock': forms.NumberInput(attrs={'min': '0'}),
+            'categoria': forms.Select(attrs={}),
             'activo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
 
 
-class ClienteForm(EstiloMixin, forms.ModelForm):
+class ClienteForm(forms.ModelForm):
     class Meta:
         model = Cliente
         fields = ['nombre', 'email', 'telefono', 'direccion']
@@ -79,15 +67,15 @@ class ClienteForm(EstiloMixin, forms.ModelForm):
             'direccion': 'Calle, número, colonia y ciudad.',
         }
         widgets = {
-            'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'email': forms.EmailInput(attrs={'class': 'form-control'}),
-            'telefono': forms.TextInput(attrs={'class': 'form-control', 'inputmode': 'tel'}),
-            'direccion': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
+            'nombre': forms.TextInput(attrs={}),
+            'email': forms.EmailInput(attrs={}),
+            'telefono': forms.TextInput(attrs={'inputmode': 'tel'}),
+            'direccion': forms.Textarea(attrs={'rows': 3}),
         }
 
 
 # ---------- COMPRAS ----------
-class CompraForm(EstiloMixin, forms.ModelForm):
+class CompraForm(forms.ModelForm):
     class Meta:
         model = Compra
         fields = ['fecha', 'cliente', 'estado', 'notas']
@@ -105,11 +93,11 @@ class CompraForm(EstiloMixin, forms.ModelForm):
         }
         widgets = {
             'fecha': forms.DateTimeInput(
-                attrs={'class': 'form-control', 'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'
+                attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'
             ),
-            'cliente': forms.Select(attrs={'class': 'form-control'}),
-            'estado': forms.Select(attrs={'class': 'form-control'}),
-            'notas': forms.Textarea(attrs={'class': 'form-control', 'rows': 2}),
+            'cliente': forms.Select(attrs={}),
+            'estado': forms.Select(attrs={}),
+            'notas': forms.Textarea(attrs={'rows': 2}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -123,12 +111,12 @@ class ProductoChoiceField(forms.ModelChoiceField):
         return f'{obj.nombre} — ${obj.precio} (stock: {obj.stock})'
 
 
-class DetalleCompraForm(EstiloMixin, forms.ModelForm):
+class DetalleCompraForm(forms.ModelForm):
     producto = ProductoChoiceField(
         queryset=Producto.objects.none(),
         label='Producto',
         empty_label='— Elige un producto —',
-        widget=forms.Select(attrs={'class': 'form-control', 'aria-label': 'Producto'}),
+        widget=forms.Select(attrs={'aria-label': 'Producto'}),
     )
 
     class Meta:
@@ -136,7 +124,7 @@ class DetalleCompraForm(EstiloMixin, forms.ModelForm):
         fields = ['producto', 'cantidad']
         labels = {'cantidad': 'Cantidad'}
         widgets = {
-            'cantidad': forms.NumberInput(attrs={'class': 'form-control', 'min': '1', 'aria-label': 'Cantidad'}),
+            'cantidad': forms.NumberInput(attrs={'min': '1', 'aria-label': 'Cantidad'}),
         }
 
     def __init__(self, *args, **kwargs):

@@ -1,5 +1,4 @@
 {% extends 'base.html' %}
-{% load static %}
 {% block title %}{{ titulo }}{% endblock %}
 {% block crumbs %}
 <li><a href="{% url 'lista_compras' %}">Compras</a></li>
@@ -11,35 +10,35 @@
 <form method="post" novalidate>
     {% csrf_token %}
 
-    <div class="card card-accent">
+    <div>
         <h2>Datos del pedido</h2>
-        <p class="required-note">Los campos con <span aria-hidden="true">*</span> son obligatorios. El número de pedido se genera solo.</p>
+        <p>Los campos con <span aria-hidden="true">*</span> son obligatorios. El número de pedido se genera solo.</p>
         {% include 'tienda/_campos.html' %}
     </div>
 
-    <div class="card">
+    <div>
         <h2>Artículos</h2>
-        <p class="muted small">Elige el producto y la cantidad. El precio se toma del catálogo y el total se calcula al guardar. Para quitar un artículo marca "Quitar".</p>
+        <p>Selecciona los productos y escribe la cantidad. Puedes dejar filas vacías.</p>
 
         {{ formset.management_form }}
         {% if formset.non_form_errors %}
-            <div class="alert alert-error" role="alert">{{ formset.non_form_errors }}</div>
+            <div>{{ formset.non_form_errors }}</div>
         {% endif %}
 
-        <div class="table-wrap">
+        <div>
             <table id="tabla-detalles">
-                <thead><tr><th>Producto</th><th style="width:130px;">Cantidad</th><th style="width:90px;">Quitar</th></tr></thead>
+                <thead><tr><th>Producto</th><th>Cantidad</th><th>Quitar</th></tr></thead>
                 <tbody id="detalles-body">
                     {% for f in formset %}
-                    <tr class="detalle-row">
+                    <tr>
                         <td>
                             {% for h in f.hidden_fields %}{{ h }}{% endfor %}
                             {{ f.producto }}
-                            {% if f.producto.errors %}<ul class="field-errors" role="alert">{% for e in f.producto.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                            {% if f.producto.errors %}<ul>{% for e in f.producto.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
                         </td>
                         <td>
                             {{ f.cantidad }}
-                            {% if f.cantidad.errors %}<ul class="field-errors" role="alert">{% for e in f.cantidad.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                            {% if f.cantidad.errors %}<ul>{% for e in f.cantidad.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
                         </td>
                         <td>{{ f.DELETE }}</td>
                     </tr>
@@ -47,23 +46,12 @@
                 </tbody>
             </table>
         </div>
+</div>
 
-        <template id="fila-vacia">
-            <tr class="detalle-row">
-                <td>{% for h in formset.empty_form.hidden_fields %}{{ h }}{% endfor %}{{ formset.empty_form.producto }}</td>
-                <td>{{ formset.empty_form.cantidad }}</td>
-                <td>{{ formset.empty_form.DELETE }}</td>
-            </tr>
-        </template>
-
-        <button type="button" id="agregar-fila" class="btn btn-secondary btn-sm" style="margin-top:.75rem;">+ Agregar otro artículo</button>
-    </div>
-
-    <div class="form-actions" style="border-top:none;">
-        <button type="submit" class="btn btn-primary">Guardar compra</button>
-        <a href="{% if compra %}{% url 'detalle_compra' compra.pk %}{% else %}{% url 'lista_compras' %}{% endif %}" class="btn btn-secondary">Cancelar</a>
+    <div>
+        <button type="submit">Guardar compra</button>
+        <a href="{% if compra %}{% url 'detalle_compra' compra.pk %}{% else %}{% url 'lista_compras' %}{% endif %}">Cancelar</a>
     </div>
 </form>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/compra_form.js' %}"></script>{% endblock %}

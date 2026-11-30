@@ -7,15 +7,15 @@
 {% endblock %}
 
 {% block content %}
-<div class="card card-accent medium">
+<div>
     <h1>¿Eliminar pedido {{ compra.numero }}?</h1>
     <p>Cliente: <strong>{{ compra.nombre_cliente }}</strong> · Total: <strong>${{ compra.total }}</strong> · Estado: {{ compra.get_estado_display }}.</p>
-    <div class="alert alert-warning" role="alert">Se eliminará el pedido y sus artículos. Si estaba reservando inventario, las piezas regresarán al stock. Esta acción no se puede deshacer.</div>
+    <div>Se eliminará el pedido y sus artículos. Si estaba reservando inventario, las piezas regresarán al stock. Esta acción no se puede deshacer.</div>
     <form method="post">
         {% csrf_token %}
-        <div class="form-actions">
-            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-            <a href="{% url 'detalle_compra' compra.pk %}" class="btn btn-secondary">Cancelar</a>
+        <div>
+            <button type="submit">Sí, eliminar</button>
+            <a href="{% url 'detalle_compra' compra.pk %}">Cancelar</a>
         </div>
     </form>
 </div>

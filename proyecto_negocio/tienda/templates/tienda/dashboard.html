@@ -3,136 +3,97 @@
 {% block crumbs %}<li aria-current="page">Dashboard</li>{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<div>
     <div>
-        <h1> Panel de control</h1>
-        <p class="muted" style="margin:0;">Resumen operativo de <strong>Papelería Nomita</strong> · {{ mes_actual|date:"F Y" }}</p>
+        <h1>Panel de control</h1>
+        <p>Resumen de la papelería · {{ mes_actual|date:"F Y" }}</p>
     </div>
-    <div class="actions">
-        <a href="{% url 'crear_compra' %}" class="btn btn-primary">🛒 Registrar compra</a>
-        <a href="{% url 'crear_producto' %}" class="btn btn-secondary">➕ Nuevo producto</a>
+    <div>
+        <a href="{% url 'crear_compra' %}">+ Registrar compra</a>
+        <a href="{% url 'crear_producto' %}">+ Nuevo producto</a>
     </div>
 </div>
 
-<section class="stats-grid" aria-label="Métricas principales">
-    <div class="stat">
-        <p class="label">📦 Productos</p>
-        <p class="value">{{ total_productos }}</p>
-        <span class="small muted">✅ {{ productos_activos }} activos</span>
-    </div>
-    <div class="stat">
-        <p class="label">🗂️ Categorías</p>
-        <p class="value">{{ total_categorias }}</p>
-    </div>
-    <div class="stat">
-        <p class="label">👥 Clientes</p>
-        <p class="value">{{ total_clientes }}</p>
-    </div>
-    <div class="stat {% if productos_sin_stock %}alert-stat{% endif %}">
-        <p class="label">⚠️ Sin stock</p>
-        <p class="value">{{ productos_sin_stock }}</p>
-    </div>
-    <div class="stat">
-        <p class="label">💎 Valor de inventario</p>
-        <p class="value">${{ valor_inventario|floatformat:2 }}</p>
-    </div>
-    <div class="stat">
-        <p class="label">🛍️ Compras del mes</p>
-        <p class="value">{{ compras_mes }}</p>
-        <span class="small muted">⏳ {{ compras_pendientes }} pendiente{{ compras_pendientes|pluralize }} en total</span>
-    </div>
-    <div class="stat">
-        <p class="label">💰 Ventas cobradas del mes</p>
-        <p class="value">${{ ventas_mes|floatformat:2 }}</p>
-    </div>
+<section aria-label="Métricas principales">
+    <div><p>Productos</p><p>{{ total_productos }}</p><span>{{ productos_activos }} activos</span></div>
+    <div><p>Categorías</p><p>{{ total_categorias }}</p></div>
+    <div><p>Clientes</p><p>{{ total_clientes }}</p></div>
+    <div><p>Productos sin stock</p><p>{{ productos_sin_stock }}</p></div>
+    <div><p>Valor del inventario</p><p>${{ valor_inventario|floatformat:2 }}</p></div>
+    <div><p>Compras del mes</p><p>{{ compras_mes }}</p><span>{{ compras_pendientes }} pendiente{{ compras_pendientes|pluralize }} en total</span></div>
+    <div><p>Ventas cobradas del mes</p><p>${{ ventas_mes|floatformat:2 }}</p></div>
 </section>
 
-<div class="two-col">
-    <section class="card">
-        <div class="page-header">
-            <h2>🧾 Últimas compras</h2>
-            <a href="{% url 'lista_compras' %}" class="btn btn-secondary btn-sm">Ver todas →</a>
-        </div>
+<div>
+    <section>
+        <div><h2>Últimas compras</h2><a href="{% url 'lista_compras' %}">Ver todas</a></div>
         {% if ultimas_compras %}
-        <div class="table-wrap"><table>
-            <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="num">Total</th></tr></thead>
+        <div><table>
+            <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Total</th></tr></thead>
             <tbody>
             {% for c in ultimas_compras %}
                 <tr>
                     <td><a href="{% url 'detalle_compra' c.pk %}">{{ c.numero }}</a></td>
                     <td>{{ c.nombre_cliente }}</td>
-                    <td><span class="badge badge-{{ c.estado }}">{{ c.get_estado_display }}</span></td>
-                    <td class="num">${{ c.total }}</td>
+                    <td><span>{{ c.get_estado_display }}</span></td>
+                    <td>${{ c.total }}</td>
                 </tr>
             {% endfor %}
             </tbody>
         </table></div>
         {% else %}
-        <div class="empty-state">
-            <span class="empty-icon" aria-hidden="true">🧾</span>
-            <p>Aún no hay compras registradas.</p>
-        </div>
+        <div><span aria-hidden="true">🧾</span><p>Aún no hay compras registradas.</p></div>
         {% endif %}
     </section>
 
-    <section class="card">
-        <div class="page-header">
-            <h2>📉 Alertas de inventario</h2>
-            <a href="{% url 'lista_productos' %}?stock=sin" class="btn btn-secondary btn-sm">Ver agotados →</a>
-        </div>
+    <section>
+        <div><h2>Stock bajo</h2><a href="{% url 'lista_productos' %}?stock=sin">Ver sin stock</a></div>
         {% if stock_bajo %}
-        <div class="table-wrap"><table>
-            <thead><tr><th>Producto</th><th class="num">Existencia</th></tr></thead>
+        <div><table>
+            <thead><tr><th>Producto</th><th>Stock</th></tr></thead>
             <tbody>
             {% for p in stock_bajo %}
                 <tr>
                     <td>{{ p.nombre }}</td>
-                    <td class="num">{% if p.stock <= 0 %}<span class="badge badge-out">Agotado</span>{% else %}<span class="badge badge-low">{{ p.stock }} u.</span>{% endif %}</td>
+                    <td>{% if p.stock <= 0 %}<span>Sin stock</span>{% else %}<span>{{ p.stock }}</span>{% endif %}</td>
                 </tr>
             {% endfor %}
             </tbody>
         </table></div>
         {% else %}
-        <div class="empty-state">
-            <span class="empty-icon" aria-hidden="true">✅</span>
-            <p>Todo el catálogo activo cuenta con buen inventario.</p>
-        </div>
+        <div><span aria-hidden="true">✅</span><p>Todos los productos activos tienen buen inventario.</p></div>
         {% endif %}
     </section>
 </div>
 
-<div class="two-col">
-    <section class="card">
-        <h2>🏷️ Productos por categoría</h2>
+<div>
+    <section>
+        <h2>Productos por categoría</h2>
         {% if por_categoria %}
-        <div class="table-wrap"><table>
-            <thead><tr><th>Categoría</th><th class="num">Artículos</th></tr></thead>
+        <div><table>
+            <thead><tr><th>Categoría</th><th>Productos</th></tr></thead>
             <tbody>
             {% for cat in por_categoria %}
-                <tr><td>{{ cat.nombre }}</td><td class="num">{{ cat.num_productos }}</td></tr>
+                <tr><td>{{ cat.nombre }}</td><td>{{ cat.num_productos }}</td></tr>
             {% endfor %}
             </tbody>
         </table></div>
         {% else %}
-        <div class="empty-state"><p>No hay categorías registradas todavía.</p></div>
+        <div><p>No hay categorías registradas.</p></div>
         {% endif %}
     </section>
 
-    <section class="card">
-        <h2>⚡ Accesos rápidos</h2>
-        <div class="actions" style="flex-direction:column; align-items:stretch;">
-            <a href="{% url 'crear_compra' %}" class="btn btn-primary">🛒 Registrar compra rápida</a>
-            <a href="{% url 'crear_producto' %}" class="btn btn-secondary">📦 Nuevo producto</a>
-            <a href="{% url 'crear_categoria' %}" class="btn btn-secondary">🗂️ Nueva categoría</a>
-            <a href="{% url 'crear_cliente' %}" class="btn btn-secondary">👤 Nuevo cliente</a>
+    <section>
+        <h2>Accesos rápidos</h2>
+        <div>
+            <a href="{% url 'crear_compra' %}">+ Registrar compra rápida</a>
+            <a href="{% url 'crear_producto' %}">+ Nuevo producto</a>
+            <a href="{% url 'crear_categoria' %}">+ Nueva categoría</a>
+            <a href="{% url 'crear_cliente' %}">+ Nuevo cliente</a>
         </div>
-        <h3 style="margin-top:1.25rem;">🆕 Últimos productos agregados</h3>
-        <ul class="muted" style="margin:0; padding-left:1.1rem;">
-            {% for p in ultimos_productos %}
-                <li><strong>{{ p.nombre }}</strong> — ${{ p.precio }}</li>
-            {% empty %}
-                <li>Sin productos registrados todavía.</li>
-            {% endfor %}
+        <h3>Últimos productos agregados</h3>
+        <ul>
+            {% for p in ultimos_productos %}<li>{{ p.nombre }} — ${{ p.precio }}</li>{% empty %}<li>Sin productos todavía.</li>{% endfor %}
         </ul>
     </section>
 </div>
